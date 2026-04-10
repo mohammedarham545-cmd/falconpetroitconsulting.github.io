@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Falcon Petro IT Consulting | Supply Chain · Oil & Gas · IT Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#FFF9E6', 100: '#FFF0BF', 200: '#FFE080', 300: '#E8D48B',
+                            400: '#D4A843', 500: '#C9A84C', 600: '#B8942E', 700: '#A08030',
+                            800: '#7A6225', 900: '#54441A',
+                        },
+                        fp: { dark: '#050505', panel: '#0A0A0A', border: '#1A1A1A', text: '#F7F8F8' }
+                    },
+                    fontFamily: { inter: ['Inter', 'sans-serif'], playfair: ['Playfair Display', 'serif'] },
+                    animation: {
+                        'float': 'float 8s ease-in-out infinite',
+                        'float-delayed': 'float 8s ease-in-out 2s infinite',
+                        'marquee': 'marquee 40s linear infinite',
+                        'shimmer': 'shimmer 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: { '0%, 100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-20px)' } },
+                        marquee: { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-50%)' } },
+                        shimmer: { '0%': { backgroundPosition: '-200% center' }, '100%': { backgroundPosition: '200% center' } },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: #050505; color: #F7F8F8; overflow-x: hidden; }
+
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #FFF0BF 0%, #D4A843 40%, #C9A84C 60%, #E8D48B 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .text-gradient-gold-subtle {
+            background: linear-gradient(180deg, #FFFFFF 0%, #C9A84C 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .text-gradient-white {
+            background: linear-gradient(180deg, #FFFFFF 0%, #B0B0B0 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .gold-shimmer {
+            background: linear-gradient(90deg, #C9A84C 0%, #E8D48B 25%, #FFF0BF 50%, #E8D48B 75%, #C9A84C 100%);
+            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .glass-nav {
+            background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+        }
+        .glass-panel {
+            background: rgba(10, 10, 10, 0.6); backdrop-filter: blur(12px);
+            border: 1px solid rgba(201, 168, 76, 0.08);
+        }
+
+        .card-hover { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .card-hover:hover {
+            background: rgba(201, 168, 76, 0.04); border-color: rgba(201, 168, 76, 0.25);
+            transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 30px rgba(201,168,76,0.05);
+        }
+
+        .hero-bg {
+            background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(201,168,76,0.12) 0%, transparent 60%),
+                        radial-gradient(ellipse 60% 40% at 80% 60%, rgba(212,168,67,0.06) 0%, transparent 60%),
+                        radial-gradient(ellipse 50% 30% at 20% 70%, rgba(201,168,76,0.04) 0%, transparent 60%);
+        }
+        .grid-bg {
+            background-image: linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+            background-size: 80px 80px; mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+        }
+
+        .spotlight-card { position: relative; overflow: hidden; }
+        .spotlight-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(201,168,76,0.06), transparent 40%);
+            opacity: 0; transition: opacity 0.3s ease; pointer-events: none; z-index: 1;
+        }
+        .spotlight-card:hover::before { opacity: 1; }
+
+        .reveal {
+            opacity: 0; transform: translateY(30px); filter: blur(4px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); filter: blur(0); }
+
+        .stat-number { font-variant-numeric: tabular-nums; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #C9A84C, #D4A843); color: #050505;
+            transition: all 0.3s ease; font-weight: 600;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #D4A843, #E8D48B); transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(201,168,76,0.4);
+        }
+        .btn-outline {
+            border: 1px solid rgba(201,168,76,0.2); color: #C9A84C; transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            border-color: rgba(201,168,76,0.5); background: rgba(201,168,76,0.06); transform: translateY(-2px);
+        }
+
+        .marquee-track { display: flex; width: max-content; }
+        .progress-bar { background: linear-gradient(90deg, #C9A84C, #E8D48B); }
+
+        .energy-ring {
+            border: 2px solid rgba(201,168,76,0.15); border-radius: 50%; position: absolute;
+            animation: ping 3s cubic-bezier(0,0,0.2,1) infinite;
+        }
+        .divider-gold { height: 1px; background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent); }
+
+        .founder-badge {
+            background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+            border: 1px solid rgba(201,168,76,0.15);
+        }
+
+        .section-sep {
+            height: 120px;
+            background: linear-gradient(180deg, transparent 0%, rgba(201,168,76,0.02) 50%, transparent 100%);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #1A1A1A; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #333; }
+
+        .mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+        .mobile-menu.open { max-height: 400px; }
+    </style>
+</head>
+<body class="font-inter">
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 h-16">
+        <div class="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+                <img src="https://z-cdn-media.chatglm.cn/files/9e8a28d7-362f-4be8-9cf9-a8031a80bef1.png?auth_key=1875788330-7f4e35d0e82f4d1ba169a647fbda8510-0-5910bf75aa423da42ea30c3d643f0f86" alt="Falcon Petro Logo" class="w-9 h-9 object-contain">
+                <div class="flex flex-col leading-tight">
+                    <span class="text-sm font-bold tracking-wider text-gradient-gold">FALCON PETRO</span>
+                    <span class="text-[9px] font-medium tracking-[0.2em] text-gold-700 uppercase">IT Consulting</span>
+                </div>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <span class="text-sm font-medium text-gray-400 hover:text-gold-500 transition-colors cursor-pointer" onclick="scrollToSection('about')">About</span>
+                <span class="text-sm font-medium text-gray-400 hover:text-gold-500 transition-colors cursor-pointer" onclick="scrollToSection('services')">Services</span>
+                <span class="text-sm font-medium text-gray-400 hover:text-gold-500 transition-colors cursor-pointer" onclick="scrollToSection('achievements')">Achievements</span>
+                <span class="text-sm font-medium text-gray-400 hover:text-gold-500 transition-colors cursor-pointer" onclick="scrollToSection('domains')">Domains</span>
+                <span class="text-sm font-medium text-gray-400 hover:text-gold-500 transition-colors cursor-pointer" onclick="scrollToSection('global')">Global</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="hidden sm:inline-flex btn-primary px-5 py-2 rounded-full text-xs font-semibold tracking-wide cursor-pointer" onclick="scrollToSection('contact')">GET IN TOUCH</span>
+                <button id="mobileToggle" class="md:hidden text-gray-400 hover:text-gold-500 transition-colors">
+                    <span class="iconify" data-icon="lucide:menu" data-width="24"></span>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="mobile-menu md:hidden glass-nav border-t border-gold-500/10">
+            <div class="px-6 py-4 flex flex-col gap-3">
+                <span class="text-sm text-gray-400 hover:text-gold-500 py-2 cursor-pointer" onclick="scrollToSection('about');closeMobile()">About</span>
+                <span class="text-sm text-gray-400 hover:text-gold-500 py-2 cursor-pointer" onclick="scrollToSection('services');closeMobile()">Services</span>
+                <span class="text-sm text-gray-400 hover:text-gold-500 py-2 cursor-pointer" onclick="scrollToSection('achievements');closeMobile()">Achievements</span>
+                <span class="text-sm text-gray-400 hover:text-gold-500 py-2 cursor-pointer" onclick="scrollToSection('domains');closeMobile()">Domains</span>
+                <span class="text-sm text-gray-400 hover:text-gold-500 py-2 cursor-pointer" onclick="scrollToSection('global');closeMobile()">Global</span>
+                <span class="text-sm text-gray-400 hover:text-gold-500 py-2 cursor-pointer" onclick="scrollToSection('contact');closeMobile()">Contact</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== SECTION 1: HERO ========== -->
+    <section class="hero-bg relative min-h-screen flex flex-col items-center justify-center pt-16 overflow-hidden">
+        <div class="grid-bg absolute inset-0 z-0"></div>
+        <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-gold-500/8 rounded-full blur-[120px] animate-float"></div>
+        <div class="absolute bottom-1/3 right-1/4 w-56 h-56 bg-gold-400/5 rounded-full blur-[100px] animate-float-delayed"></div>
+        <div class="absolute top-1/2 right-1/3 w-40 h-40 bg-gold-300/3 rounded-full blur-[80px] animate-float" style="animation-delay:4s;"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-6 text-center">
+            <div class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold-500/15 bg-gold-500/5 mb-8">
+                <span class="w-2 h-2 bg-gold-500 rounded-full animate-pulse"></span>
+                <span class="text-[11px] font-medium text-gold-400 tracking-wide uppercase">Supply Chain · Oil & Gas · IT Solutions</span>
+            </div>
+
+            <h1 class="reveal text-4xl sm:text-5xl lg:text-7xl xl:text-8xl font-bold tracking-tight leading-[1.08] mb-6" style="transition-delay:0.1s;">
+                <span class="text-gradient-white">Beyond</span>
+                <span class="text-gradient-gold"> Petroleum.</span>
+            </h1>
+
+            <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 mb-8" style="transition-delay:0.15s;">
+                <div class="founder-badge rounded-full px-5 py-2 flex items-center gap-2.5">
+                    <div class="w-6 h-6 rounded-full bg-gold-500/20 flex items-center justify-center">
+                        <span class="iconify text-gold-400" data-icon="lucide:crown" data-width="12"></span>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-xs font-semibold text-gold-300 block leading-tight">Arshad Ibrahim</span>
+                        <span class="text-[9px] text-gold-600 uppercase tracking-wider">Founder & CEO</span>
+                    </div>
+                </div>
+                <div class="hidden sm:block w-px h-8 bg-gold-500/20"></div>
+                <div class="founder-badge rounded-full px-5 py-2 flex items-center gap-2.5">
+                    <div class="w-6 h-6 rounded-full bg-gold-500/20 flex items-center justify-center">
+                        <span class="iconify text-gold-400" data-icon="lucide:globe" data-width="12"></span>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-xs font-semibold text-gold-300 block leading-tight">Ahamed Al Behery</span>
+                        <span class="text-[9px] text-gold-600 uppercase tracking-wider">Omani National · Co-Founder</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="reveal text-base sm:text-lg lg:text-xl font-light text-gray-400 leading-relaxed max-w-2xl mx-auto mb-10" style="transition-delay:0.2s;">
+                Transforming oil & gas and global supply chain operations through cutting-edge IT consulting, strategic planning, and end-to-end digital solutions.
+            </p>
+
+            <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-4" style="transition-delay:0.3s;">
+                <span class="btn-primary px-8 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 cursor-pointer" onclick="scrollToSection('services')">
+                    Our Services <span class="iconify" data-icon="lucide:arrow-right" data-width="16"></span>
+                </span>
+                <span class="btn-outline px-8 py-3.5 rounded-full text-sm font-medium inline-flex items-center gap-2 cursor-pointer" onclick="scrollToSection('contact')">
+                    <span class="iconify" data-icon="lucide:phone" data-width="16"></span> Contact Us
+                </span>
+            </div>
+
+            <div class="reveal grid grid-cols-2 sm:grid-cols-4 gap-6 mt-16 pt-10 border-t border-gold-500/10" style="transition-delay:0.4s;">
+                <div>
+                    <div class="text-2xl sm:text-3xl font-bold text-gold-400 stat-number">₹2.5Cr+</div>
+                    <div class="text-[11px] text-gray-500 mt-1">Revenue Delivered</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-bold text-fp-text stat-number">50+</div>
+                    <div class="text-[11px] text-gray-500 mt-1">Clients Served</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-bold text-gold-300 stat-number">100+</div>
+                    <div class="text-[11px] text-gray-500 mt-1">Projects Delivered</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-bold text-gold-400 stat-number">2</div>
+                    <div class="text-[11px] text-gray-500 mt-1">Core Domains</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-pulse">
+            <span class="text-[10px] text-gray-600 uppercase tracking-widest">Scroll Down</span>
+            <span class="iconify text-gold-600" data-icon="lucide:chevrons-down" data-width="20"></span>
+        </div>
+    </section>
+
+    <!-- ========== MARQUEE STRIP ========== -->
+    <section class="py-8 border-y border-gold-500/5 overflow-hidden">
+        <div class="marquee-track animate-marquee">
+            <div class="flex items-center gap-12 px-6">
+                <span class="text-gray-600 text-sm font-medium whitespace-nowrap tracking-wide">Supply Chain</span>
+                <span class="text-gold-700 text-sm">✦</span>
+                <span class="text-gray-600 text-sm font-medium whitespace-nowrap tracking-wide">Oil & Gas</span>
+                <span class="text-gold-700 text-sm">✦</span>
+                <span class="text-gray-600 text-sm font-medium whitespace-nowrap tracking-wide">IT Solutions</span>
+                <span class="text-gold-700 text-sm">✦</span>
+                <span class="text-gray-600 text-sm font-medium whitespace-nowrap tracking-wide">SAP Consulting</span>
+                <span class="text-gold-700 text-sm">✦</span>
+                <span class="text-gray-600 text-sm font-medium whitespace-nowrap tracking-wide">ERP Implementation</span>
+                <span class="text-gold-700 text-sm">✦</span>
+                <span class="text-gray-600 text-sm font-medium whitespace-nowrap tracking-wide">Process Optimization</span>
+                <span class="text-gold-700 text-sm">✦</span>
+                <span class="text-gray-600 text-sm font-medium whitespace-nowrap tracking-wide">Data Analytics</span>
+                <span class="text-gold-700 text-sm">✦</span>
+                <span class="text-gray-600 text-sm font-medium whitespace-nowrap tracking-wide">Digital Transformation</span>
+            </div>
+            <div class="flex items-center gap-12 px-6">
+                <span class="text-gray-600 text-sm font-medium whitespace-nowrap tracking-wide">Supply Chain</span>
+                <span class="text-gold-700 text-sm">✦</span>
+                <span class="text-gray-600 text-sm font-medium whitespace-nowrap tracking-wide">Oil & Gas</span>
+                <span class="text-gold-700 text-sm">✦</span>
+                <span class="text-gray-600 text-sm font-medium whitespace-nowrap tracking-wide">IT Solutions</span>
+                <span class="text-gold-700 text-sm">✦</span>
+                <span class="text-gray-600 text-sm font-medium whitespace-nowrap tracking-wide">SAP Consulting</span>
+                <span class="text-gold-700 text-sm">✦</span>
+                <span class="text-gray-600 text-sm font-medium whitespace-nowrap tracking-wide">ERP Implementation</span>
+                <span class="text-gold-700 text-sm">✦</span>
+                <span class="text-gray-600 text-sm font-medium whitespace-nowrap tracking-wide">Process Optimization</span>
+                <span class="text-gold-700 text-sm">✦</span>
+                <span class="text-gray-600 text-sm font-medium whitespace-nowrap tracking-wide">Data Analytics</span>
+                <span class="text-gold-700 text-sm">✦</span>
+                <span class="text-gray-600 text-sm font-medium whitespace-nowrap tracking-wide">Digital Transformation</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 2: ABOUT ========== -->
+    <div class="section-sep"></div>
+    <section id="about" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="reveal">
+                        <span class="text-xs font-medium text-gold-500 uppercase tracking-widest">Who We Are</span>
+                        <h2 class="text-4xl sm:text-5xl font-bold tracking-tight mt-4 mb-6 text-gradient-gold-subtle">Falcon Petro IT Consulting</h2>
+                    </div>
+                    <div class="reveal" style="transition-delay:0.1s;">
+                        <p class="text-gray-400 font-light leading-relaxed mb-6">We are a specialized IT consulting firm at the intersection of supply chain excellence and oil & gas expertise. Founded by industry veterans with deep domain knowledge, we bridge the gap between technology and operations.</p>
+                        <p class="text-gray-400 font-light leading-relaxed mb-8">From supply chain planning and optimization to enterprise IT solutions, we deliver measurable business outcomes for clients across the global energy and supply chain landscape.</p>
+                    </div>
+                    <div class="reveal space-y-4" style="transition-delay:0.15s;">
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-gold-500/[0.03] border border-gold-500/10">
+                            <div class="w-10 h-10 rounded-full bg-gold-500/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="iconify text-gold-400" data-icon="lucide:crown" data-width="18"></span>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-gold-300">Arshad Ibrahim</div>
+                                <div class="text-[10px] text-gold-600 uppercase tracking-wider mb-1">Founder & CEO</div>
+                                <p class="text-xs text-gray-500 leading-relaxed">Visionary leader driving innovation across oil & gas IT consulting with deep expertise in supply chain transformation.</p>
+                                <p class="text-xs text-gold-500 mt-1.5 flex items-center gap-1"><span class="iconify" data-icon="lucide:phone" data-width="10"></span>+91 8838953495</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-gold-500/[0.03] border border-gold-500/10">
+                            <div class="w-10 h-10 rounded-full bg-gold-500/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="iconify text-gold-400" data-icon="lucide:globe" data-width="18"></span>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-gold-300">Ahamed Al Behery</div>
+                                <div class="text-[10px] text-gold-600 uppercase tracking-wider mb-1">Omani National · Co-Founder</div>
+                                <p class="text-xs text-gray-500 leading-relaxed">Strategic partner bringing Middle East market expertise and Omani industry connections to drive regional growth.</p>
+                                <p class="text-xs text-gold-500 mt-1.5 flex items-center gap-1"><span class="iconify" data-icon="lucide:phone" data-width="10"></span>+968 9891 9289</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal grid grid-cols-2 gap-4" style="transition-delay:0.2s;">
+                    <div class="space-y-4">
+                        <div class="rounded-2xl overflow-hidden border border-gold-500/10 aspect-[3/4]">
+                            <img src="https://picsum.photos/seed/falcon-oilrig-gold/400/530.jpg" alt="Oil & Gas" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="glass-panel rounded-2xl p-5">
+                            <div class="text-2xl font-bold text-gold-400">FY 24-25</div>
+                            <div class="text-xs text-gray-500 mt-1">₹2.5+ Crore Revenue</div>
+                            <div class="text-[10px] text-gray-600 mt-0.5">Delivered to clients</div>
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="glass-panel rounded-2xl p-5">
+                            <div class="text-2xl font-bold text-gold-300">4+</div>
+                            <div class="text-xs text-gray-500 mt-1">Core Service Lines</div>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden border border-gold-500/10 aspect-[3/4]">
+                            <img src="https://picsum.photos/seed/falcon-supply-chain/400/530.jpg" alt="Supply Chain" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 3: SERVICES ========== -->
+    <div class="section-sep"></div>
+    <section id="services" class="py-24 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-gold-500/[0.015] to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-medium text-gold-500 uppercase tracking-widest">Our Services</span>
+                <h2 class="text-4xl sm:text-5xl font-bold tracking-tight mt-4 mb-5 text-gradient-gold-subtle">Comprehensive IT solutions</h2>
+                <p class="text-gray-400 font-light leading-relaxed">End-to-end consulting services tailored for the oil & gas and global supply chain domains.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="reveal spotlight-card glass-panel rounded-2xl p-8 card-hover group" style="transition-delay:0s;">
+                    <div class="flex items-start gap-5">
+                        <div class="w-12 h-12 rounded-xl bg-gold-500/10 flex items-center justify-center flex-shrink-0 group-hover:bg-gold-500/20 transition-colors">
+                            <span class="iconify text-gold-400" data-icon="lucide:git-branch" data-width="24"></span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold tracking-tight mb-3 text-gold-200">Supply Chain Planning & Optimization</h3>
+                            <p class="text-sm text-gray-400 font-light leading-relaxed">Strategic supply chain design, demand planning, inventory optimization, and logistics management using advanced analytics and industry best practices.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal spotlight-card glass-panel rounded-2xl p-8 card-hover group" style="transition-delay:0.1s;">
+                    <div class="flex items-start gap-5">
+                        <div class="w-12 h-12 rounded-xl bg-gold-500/10 flex items-center justify-center flex-shrink-0 group-hover:bg-gold-500/20 transition-colors">
+                            <span class="iconify text-gold-400" data-icon="lucide:database" data-width="24"></span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold tracking-tight mb-3 text-gold-200">Oil & Gas IT Solutions</h3>
+                            <p class="text-sm text-gray-400 font-light leading-relaxed">Upstream, midstream, and downstream IT solutions including ERP implementation, production management systems, and regulatory compliance platforms.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal spotlight-card glass-panel rounded-2xl p-8 card-hover group" style="transition-delay:0.2s;">
+                    <div class="flex items-start gap-5">
+                        <div class="w-12 h-12 rounded-xl bg-gold-500/10 flex items-center justify-center flex-shrink-0 group-hover:bg-gold-500/20 transition-colors">
+                            <span class="iconify text-gold-400" data-icon="lucide:settings" data-width="24"></span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold tracking-tight mb-3 text-gold-200">ERP & Enterprise Systems</h3>
+                            <p class="text-sm text-gray-400 font-light leading-relaxed">SAP, Oracle, and custom ERP implementation, integration, and support — tailored for energy and supply chain enterprises with complex operational needs.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal spotlight-card glass-panel rounded-2xl p-8 card-hover group" style="transition-delay:0.3s;">
+                    <div class="flex items-start gap-5">
+                        <div class="w-12 h-12 rounded-xl bg-gold-500/10 flex items-center justify-center flex-shrink-0 group-hover:bg-gold-500/20 transition-colors">
+                            <span class="iconify text-gold-400" data-icon="lucide:bar-chart-3" data-width="24"></span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold tracking-tight mb-3 text-gold-200">Data Analytics & BI</h3>
+                            <p class="text-sm text-gray-400 font-light leading-relaxed">Business intelligence dashboards, predictive analytics, and data-driven decision-making tools that turn operational data into actionable insights.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 4: ACHIEVEMENTS ========== -->
+    <div class="section-sep"></div>
+    <section id="achievements" class="py-28 relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gold-500/5 rounded-full blur-[150px]"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal relative flex items-center justify-center">
+                    <div class="relative w-72 h-72 sm:w-80 sm:h-80">
+                        <div class="energy-ring w-full h-full" style="animation-duration:4s;"></div>
+                        <div class="energy-ring w-56 h-56 top-12 left-12 sm:top-10 sm:left-10" style="animation-duration:3s;animation-delay:0.5s;"></div>
+                        <div class="energy-ring w-40 h-40 top-20 left-20 sm:top-20 sm:left-20" style="animation-duration:2s;animation-delay:1s;"></div>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-gold-500/10 border border-gold-500/25 flex items-center justify-center">
+                            <span class="text-xl font-bold text-gradient-gold">₹2.5Cr</span>
+                        </div>
+                        <div class="absolute top-2 left-1/2 -translate-x-1/2 glass-panel px-3 py-1.5 rounded-full">
+                            <span class="text-[10px] text-gold-400 font-medium">FY 2024-25</span>
+                        </div>
+                        <div class="absolute bottom-2 left-1/2 -translate-x-1/2 glass-panel px-3 py-1.5 rounded-full">
+                            <span class="text-[10px] text-gold-300 font-medium">Revenue Delivered</span>
+                        </div>
+                        <div class="absolute top-1/2 right-0 translate-x-6 -translate-y-1/2 glass-panel px-3 py-1.5 rounded-full">
+                            <span class="text-[10px] text-gray-400 font-medium">100+ Projects</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="reveal">
+                        <span class="text-xs font-medium text-gold-500 uppercase tracking-widest">Track Record</span>
+                        <h2 class="text-4xl sm:text-5xl font-bold tracking-tight mt-4 mb-6 text-gradient-gold-subtle">Delivering measurable results</h2>
+                    </div>
+                    <div class="reveal" style="transition-delay:0.1s;">
+                        <p class="text-gray-400 font-light leading-relaxed mb-8">Our results speak for themselves. With ₹2.5+ Crore in revenue delivered in FY 2024-25 alone, we've established ourselves as a trusted partner for oil & gas and supply chain transformation.</p>
+                    </div>
+                    <div class="reveal space-y-6" style="transition-delay:0.2s;">
+                        <div>
+                            <div class="flex justify-between mb-2"><span class="text-sm text-gray-300">Client Satisfaction</span><span class="text-sm text-gold-400 font-medium">98%</span></div>
+                            <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden"><div class="progress-bar h-full rounded-full" style="width:98%;"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2"><span class="text-sm text-gray-300">On-Time Delivery</span><span class="text-sm text-gold-400 font-medium">95%</span></div>
+                            <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden"><div class="progress-bar h-full rounded-full" style="width:95%;"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2"><span class="text-sm text-gray-300">Repeat Business Rate</span><span class="text-sm text-gold-300 font-medium">85%</span></div>
+                            <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden"><div class="progress-bar h-full rounded-full" style="width:85%;"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2"><span class="text-sm text-gray-300">Domain Expertise Depth</span><span class="text-sm text-gold-300 font-medium">92%</span></div>
+                            <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden"><div class="progress-bar h-full rounded-full" style="width:92%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 5: DOMAINS ========== -->
+    <div class="section-sep"></div>
+    <section id="domains" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-medium text-gold-500 uppercase tracking-widest">Serving Clients In</span>
+                <h2 class="text-4xl sm:text-5xl font-bold tracking-tight mt-4 mb-5 text-gradient-gold-subtle">Oil & Gas & Global Supply Chain</h2>
+                <p class="text-gray-400 font-light leading-relaxed">Deep domain expertise that sets us apart from generic IT consulting firms.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="reveal spotlight-card glass-panel rounded-2xl overflow-hidden card-hover group" style="transition-delay:0s;">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="https://picsum.photos/seed/falcon-oilgas-platform/800/450.jpg" alt="Oil and Gas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="iconify text-gold-400" data-icon="lucide:flame" data-width="18"></span>
+                            <span class="text-xs text-gold-400 font-medium uppercase tracking-wide">Oil & Gas Domain</span>
+                        </div>
+                        <h3 class="text-xl font-semibold tracking-tight mb-3">Upstream to Downstream</h3>
+                        <p class="text-sm text-gray-400 font-light leading-relaxed mb-4">Comprehensive IT solutions spanning exploration & production, refining, petrochemicals, and distribution — with deep understanding of industry-specific challenges and regulations.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full text-[10px] font-medium bg-gold-500/5 border border-gold-500/15 text-gold-400">Upstream</span>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-medium bg-gold-500/5 border border-gold-500/15 text-gold-400">Midstream</span>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-medium bg-gold-500/5 border border-gold-500/15 text-gold-400">Downstream</span>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-medium bg-gold-500/5 border border-gold-500/15 text-gold-400">Trading</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal spotlight-card glass-panel rounded-2xl overflow-hidden card-hover group" style="transition-delay:0.1s;">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="https://picsum.photos/seed/falcon-logistics-warehouse/800/450.jpg" alt="Supply Chain" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="iconify text-gold-300" data-icon="lucide:truck" data-width="18"></span>
+                            <span class="text-xs text-gold-300 font-medium uppercase tracking-wide">Global Supply Chain</span>
+                        </div>
+                        <h3 class="text-xl font-semibold tracking-tight mb-3">End-to-End Supply Chain</h3>
+                        <p class="text-sm text-gray-400 font-light leading-relaxed mb-4">From procurement and manufacturing to warehousing, logistics, and last-mile delivery — we optimize every node in your supply chain network for maximum efficiency.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full text-[10px] font-medium bg-gold-500/5 border border-gold-500/15 text-gold-300">Procurement</span>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-medium bg-gold-500/5 border border-gold-500/15 text-gold-300">Logistics</span>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-medium bg-gold-500/5 border border-gold-500/15 text-gold-300">Warehouse</span>
+                            <span class="px-3 py-1 rounded-full text-[10px] font-medium bg-gold-500/5 border border-gold-500/15 text-gold-300">Planning</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 6: WHY CHOOSE US ========== -->
+    <div class="section-sep"></div>
+    <section class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-medium text-gold-500 uppercase tracking-widest">Why Choose Us</span>
+                <h2 class="text-4xl sm:text-5xl font-bold tracking-tight mt-4 mb-5 text-gradient-gold-subtle">The Falcon Petro advantage</h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="reveal spotlight-card glass-panel rounded-2xl p-8 card-hover group" style="transition-delay:0s;">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/10 flex items-center justify-center mb-6 group-hover:bg-gold-500/20 transition-colors">
+                        <span class="iconify text-gold-400" data-icon="lucide:target" data-width="24"></span>
+                    </div>
+                    <h3 class="text-lg font-semibold tracking-tight mb-3">Domain-First Approach</h3>
+                    <p class="text-sm text-gray-400 font-light leading-relaxed">We don't just implement technology — we understand oil & gas and supply chain processes deeply before recommending solutions.</p>
+                </div>
+                <div class="reveal spotlight-card glass-panel rounded-2xl p-8 card-hover group" style="transition-delay:0.1s;">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/10 flex items-center justify-center mb-6 group-hover:bg-gold-500/20 transition-colors">
+                        <span class="iconify text-gold-400" data-icon="lucide:handshake" data-width="24"></span>
+                    </div>
+                    <h3 class="text-lg font-semibold tracking-tight mb-3">Founder-Led Engagement</h3>
+                    <p class="text-sm text-gray-400 font-light leading-relaxed">Direct access to founders who bring hands-on expertise and personal accountability to every client engagement.</p>
+                </div>
+                <div class="reveal spotlight-card glass-panel rounded-2xl p-8 card-hover group" style="transition-delay:0.2s;">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/10 flex items-center justify-center mb-6 group-hover:bg-gold-500/20 transition-colors">
+                        <span class="iconify text-gold-400" data-icon="lucide:indian-rupee" data-width="24"></span>
+                    </div>
+                    <h3 class="text-lg font-semibold tracking-tight mb-3">Cost-Effective Excellence</h3>
+                    <p class="text-sm text-gray-400 font-light leading-relaxed">Enterprise-grade quality at competitive rates — leveraging India's talent pool without compromising on delivery standards.</p>
+                </div>
+                <div class="reveal spotlight-card glass-panel rounded-2xl p-8 card-hover group" style="transition-delay:0.3s;">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/10 flex items-center justify-center mb-6 group-hover:bg-gold-500/20 transition-colors">
+                        <span class="iconify text-gold-400" data-icon="lucide:zap" data-width="24"></span>
+                    </div>
+                    <h3 class="text-lg font-semibold tracking-tight mb-3">Rapid Deployment</h3>
+                    <p class="text-sm text-gray-400 font-light leading-relaxed">Agile methodologies and pre-built frameworks enable faster go-live, reducing time-to-value for critical business initiatives.</p>
+                </div>
+                <div class="reveal spotlight-card glass-panel rounded-2xl p-8 card-hover group" style="transition-delay:0.4s;">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/10 flex items-center justify-center mb-6 group-hover:bg-gold-500/20 transition-colors">
+                        <span class="iconify text-gold-400" data-icon="lucide:shield-check" data-width="24"></span>
+                    </div>
+                    <h3 class="text-lg font-semibold tracking-tight mb-3">Quality Assurance</h3>
+                    <p class="text-sm text-gray-400 font-light leading-relaxed">Rigorous testing, code reviews, and industry-standard compliance ensure every deliverable meets the highest quality benchmarks.</p>
+                </div>
+                <div class="reveal spotlight-card glass-panel rounded-2xl p-8 card-hover group" style="transition-delay:0.5s;">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/10 flex items-center justify-center mb-6 group-hover:bg-gold-500/20 transition-colors">
+                        <span class="iconify text-gold-400" data-icon="lucide:headphones" data-width="24"></span>
+                    </div>
+                    <h3 class="text-lg font-semibold tracking-tight mb-3">24/7 Support</h3>
+                    <p class="text-sm text-gray-400 font-light leading-relaxed">Round-the-clock support and maintenance ensuring your systems run without interruption across time zones.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 7: GLOBAL PRESENCE ========== -->
+    <div class="section-sep"></div>
+    <section id="global" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-gold-500/[0.01] to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-5 gap-12 items-start">
+                <div class="lg:col-span-2 reveal">
+                    <span class="text-xs font-medium text-gold-500 uppercase tracking-widest">Global Reach</span>
+                    <h2 class="text-4xl sm:text-5xl font-bold tracking-tight mt-4 mb-6 text-gradient-gold-subtle">Serving clients globally</h2>
+                    <p class="text-gray-400 font-light leading-relaxed mb-8">With roots in India and strategic presence in Oman through our Co-Founder, we serve clients across the Middle East, Asia, and beyond — bringing local expertise to global challenges.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <span class="iconify text-gold-400 mt-0.5" data-icon="lucide:map-pin" data-width="16"></span>
+                            <div><div class="text-sm font-medium">India (HQ)</div><div class="text-xs text-gray-500">Primary operations & delivery center</div></div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="iconify text-gold-400 mt-0.5" data-icon="lucide:building" data-width="16"></span>
+                            <div><div class="text-sm font-medium">Oman</div><div class="text-xs text-gray-500">Strategic regional hub — Middle East expansion</div></div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="iconify text-gold-400 mt-0.5" data-icon="lucide:globe-2" data-width="16"></span>
+                            <div><div class="text-sm font-medium">Global Clients</div><div class="text-xs text-gray-500">Serving oil & gas and supply chain firms worldwide</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-3 grid sm:grid-cols-2 gap-4">
+                    <div class="reveal glass-panel rounded-2xl p-6 card-hover" style="transition-delay:0s;">
+                        <div class="text-2xl mb-3">🇮🇳</div>
+                        <h3 class="text-lg font-semibold mb-1">India</h3>
+                        <p class="text-xs text-gray-500 mb-3">Headquarters & Delivery</p>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs"><span class="text-gray-400">Core Team</span><span class="text-gold-400">25+</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-gray-400">Projects Delivered</span><span class="text-gold-400">80+</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-gray-400">Focus Areas</span><span class="text-gray-300">SAP, SCM, BI</span></div>
+                        </div>
+                    </div>
+                    <div class="reveal glass-panel rounded-2xl p-6 card-hover" style="transition-delay:0.1s;">
+                        <div class="text-2xl mb-3">🇴🇲</div>
+                        <h3 class="text-lg font-semibold mb-1">Oman</h3>
+                        <p class="text-xs text-gray-500 mb-3">Regional Growth Hub</p>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs"><span class="text-gray-400">Strategic Focus</span><span class="text-gold-400">Oil & Gas</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-gray-400">Clients</span><span class="text-gold-400">10+</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-gray-400">Led By</span><span class="text-gray-300">Co-Founder</span></div>
+                        </div>
+                    </div>
+                    <div class="reveal glass-panel rounded-2xl p-6 card-hover" style="transition-delay:0.2s;">
+                        <div class="text-2xl mb-3">🇦🇪</div>
+                        <h3 class="text-lg font-semibold mb-1">UAE</h3>
+                        <p class="text-xs text-gray-500 mb-3">Market Expansion</p>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs"><span class="text-gray-400">Clients</span><span class="text-gold-400">5+</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-gray-400">Focus</span><span class="text-gray-300">Energy, Trading</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-gray-400">Growth</span><span class="text-gold-400">Active</span></div>
+                        </div>
+                    </div>
+                    <div class="reveal glass-panel rounded-2xl p-6 card-hover" style="transition-delay:0.3s;">
+                        <div class="text-2xl mb-3">🌍</div>
+                        <h3 class="text-lg font-semibold mb-1">Other Markets</h3>
+                        <p class="text-xs text-gray-500 mb-3">Emerging Presence</p>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs"><span class="text-gray-400">Regions</span><span class="text-gold-400">APAC, Africa</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-gray-400">Remote Delivery</span><span class="text-gold-400">Yes</span></div>
+                            <div class="flex justify-between text-xs"><span class="text-gray-400">Pipeline</span><span class="text-gray-300">Growing</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 8: INNOVATION ========== -->
+    <div class="section-sep"></div>
+    <section class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-medium text-gold-500 uppercase tracking-widest">Innovation & Technology</span>
+                <h2 class="text-4xl sm:text-5xl font-bold tracking-tight mt-4 mb-5 text-gradient-gold-subtle">Tech-powered consulting</h2>
+                <p class="text-gray-400 font-light leading-relaxed">Leveraging modern technology stacks and methodologies to deliver future-ready solutions.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="reveal spotlight-card glass-panel rounded-2xl overflow-hidden card-hover group" style="transition-delay:0s;">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="https://picsum.photos/seed/falcon-ai-dashboard/800/450.jpg" alt="AI and analytics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="iconify text-gold-400" data-icon="lucide:brain" data-width="18"></span>
+                            <span class="text-xs text-gold-400 font-medium uppercase tracking-wide">AI & Machine Learning</span>
+                        </div>
+                        <h3 class="text-xl font-semibold tracking-tight mb-3">Intelligent Automation</h3>
+                        <p class="text-sm text-gray-400 font-light leading-relaxed">Applying AI/ML for demand forecasting, anomaly detection in production systems, and automated supply chain decision-making.</p>
+                    </div>
+                </div>
+                <div class="reveal spotlight-card glass-panel rounded-2xl overflow-hidden card-hover group" style="transition-delay:0.1s;">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="https://picsum.photos/seed/falcon-cloud-infra/800/450.jpg" alt="Cloud infrastructure" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="iconify text-gold-300" data-icon="lucide:cloud" data-width="18"></span>
+                            <span class="text-xs text-gold-300 font-medium uppercase tracking-wide">Cloud & Infrastructure</span>
+                        </div>
+                        <h3 class="text-xl font-semibold tracking-tight mb-3">Cloud-Native Solutions</h3>
+                        <p class="text-sm text-gray-400 font-light leading-relaxed">AWS, Azure, and hybrid cloud architectures designed for scalability, security, and compliance in regulated energy environments.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-4 mt-8" style="transition-delay:0.2s;">
+                <div class="glass-panel rounded-xl p-5 text-center card-hover">
+                    <span class="iconify text-gold-400 mb-2 mx-auto" data-icon="lucide:layers" data-width="20"></span>
+                    <div class="text-lg font-semibold">SAP</div>
+                    <div class="text-[10px] text-gray-500 mt-1">Certified Partner</div>
+                </div>
+                <div class="glass-panel rounded-xl p-5 text-center card-hover">
+                    <span class="iconify text-gold-400 mb-2 mx-auto" data-icon="lucide:cloud" data-width="20"></span>
+                    <div class="text-lg font-semibold">AWS</div>
+                    <div class="text-[10px] text-gray-500 mt-1">Cloud Solutions</div>
+                </div>
+                <div class="glass-panel rounded-xl p-5 text-center card-hover">
+                    <span class="iconify text-gold-300 mb-2 mx-auto" data-icon="lucide:database" data-width="20"></span>
+                    <div class="text-lg font-semibold">Azure</div>
+                    <div class="text-[10px] text-gray-500 mt-1">Enterprise Cloud</div>
+                </div>
+                <div class="glass-panel rounded-xl p-5 text-center card-hover">
+                    <span class="iconify text-gold-300 mb-2 mx-auto" data-icon="lucide:code-2" data-width="20"></span>
+                    <div class="text-lg font-semibold">Python</div>
+                    <div class="text-[10px] text-gray-500 mt-1">Analytics & AI</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 9: TESTIMONIALS ========== -->
+    <div class="section-sep"></div>
+    <section class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-medium text-gold-500 uppercase tracking-widest">Client Voices</span>
+                <h2 class="text-4xl sm:text-5xl font-bold tracking-tight mt-4 mb-5 text-gradient-gold-subtle">Trusted by industry leaders</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="reveal glass-panel rounded-2xl p-8 card-hover" style="transition-delay:0s;">
+                    <div class="flex items-center gap-1 mb-4">
+                        <span class="iconify text-gold-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-gold-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-gold-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-gold-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-gold-400" data-icon="lucide:star" data-width="14"></span>
+                    </div>
+                    <p class="text-sm text-gray-400 font-light leading-relaxed mb-6">"Falcon Petro transformed our supply chain visibility completely. Their SAP implementation was seamless and the team's domain knowledge was exceptional."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gold-500/15 flex items-center justify-center text-gold-400 text-sm font-bold">RK</div>
+                        <div>
+                            <div class="text-sm font-medium">Rajesh Kumar</div>
+                            <div class="text-[10px] text-gray-500">VP Operations, Energy Corp</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal glass-panel rounded-2xl p-8 card-hover" style="transition-delay:0.1s;">
+                    <div class="flex items-center gap-1 mb-4">
+                        <span class="iconify text-gold-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-gold-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-gold-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-gold-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-gold-400" data-icon="lucide:star" data-width="14"></span>
+                    </div>
+                    <p class="text-sm text-gray-400 font-light leading-relaxed mb-6">"The founder's personal involvement made a huge difference. They understood our oil & gas workflows better than any other IT vendor we've worked with."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gold-500/15 flex items-center justify-center text-gold-400 text-sm font-bold">MA</div>
+                        <div>
+                            <div class="text-sm font-medium">Mohammed Al-Rashdi</div>
+                            <div class="text-[10px] text-gray-500">CTO, Oman Petroleum Services</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal glass-panel rounded-2xl p-8 card-hover" style="transition-delay:0.2s;">
+                    <div class="flex items-center gap-1 mb-4">
+                        <span class="iconify text-gold-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-gold-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-gold-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-gold-400" data-icon="lucide:star" data-width="14"></span>
+                        <span class="iconify text-gold-400" data-icon="lucide:star" data-width="14"></span>
+                    </div>
+                    <p class="text-sm text-gray-400 font-light leading-relaxed mb-6">"Cost-effective without compromising quality. Their analytics dashboards gave us real-time insights we never had before. Highly recommend for any supply chain digitalization project."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gold-500/15 flex items-center justify-center text-gold-400 text-sm font-bold">SP</div>
+                        <div>
+                            <div class="text-sm font-medium">Sunita Patel</div>
+                            <div class="text-[10px] text-gray-500">Director, Global Logistics Ltd</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 10: CONTACT / CTA ========== -->
+    <div class="section-sep"></div>
+    <section id="contact" class="py-32 relative">
+        <div class="absolute inset-0">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-gold-500/6 rounded-full blur-[150px]"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <div class="reveal glass-panel rounded-3xl p-10 sm:p-16 text-center border-gold-500/10">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold-500/15 bg-gold-500/5 mb-8">
+                    <span class="iconify text-gold-400" data-icon="lucide:sparkles" data-width="14"></span>
+                    <span class="text-xs font-medium text-gold-400 tracking-wide">Let's Transform Together</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6 text-gradient-gold">Ready to elevate your operations?</h2>
+                <p class="text-base text-gray-400 font-light leading-relaxed max-w-xl mx-auto mb-10">Whether you need supply chain optimization, oil & gas IT solutions, or enterprise system implementation — our founders are ready to discuss your needs.</p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mb-10">
+                    <div class="rounded-xl bg-white/[0.02] border border-gold-500/10 p-4">
+                        <span class="iconify text-gold-400 mb-2 mx-auto" data-icon="lucide:phone" data-width="18"></span>
+                        <div class="text-xs text-gray-500 mb-1">Arshad Ibrahim (CEO)</div>
+                        <div class="text-sm font-medium text-gold-300">+91 8838953495</div>
+                    </div>
+                    <div class="rounded-xl bg-white/[0.02] border border-gold-500/10 p-4">
+                        <span class="iconify text-gold-400 mb-2 mx-auto" data-icon="lucide:phone" data-width="18"></span>
+                        <div class="text-xs text-gray-500 mb-1">Ahamed Al Behery (Co-Founder)</div>
+                        <div class="text-sm font-medium text-gold-300">+968 9891 9289</div>
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4 mb-10">
+                    <div class="rounded-xl bg-white/[0.02] border border-gold-500/10 p-4">
+                        <span class="iconify text-gold-400 mb-2 mx-auto" data-icon="lucide:mail" data-width="18"></span>
+                        <div class="text-xs text-gray-500 mb-1">Email</div>
+                        <div class="text-sm font-medium text-gold-300 break-all">arshad.ibrahim@email.com</div>
+                    </div>
+                    <div class="rounded-xl bg-white/[0.02] border border-gold-500/10 p-4">
+                        <span class="iconify text-gold-400 mb-2 mx-auto" data-icon="lucide:globe" data-width="18"></span>
+                        <div class="text-xs text-gray-500 mb-1">Website</div>
+                        <div class="text-sm font-medium text-gold-300">www.falconpetro.com</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="mailto:arshad.ibrahim@email.com" class="btn-primary px-10 py-4 rounded-full text-sm font-semibold inline-flex items-center gap-2">
+                        Email Us Now <span class="iconify" data-icon="lucide:arrow-right" data-width="16"></span>
+                    </a>
+                    <a href="tel:+918838953495" class="btn-outline px-10 py-4 rounded-full text-sm font-medium inline-flex items-center gap-2">
+                        <span class="iconify" data-icon="lucide:phone" data-width="16"></span> Call CEO Directly
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <div class="divider-gold"></div>
+    <footer class="py-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+                <div class="col-span-2 md:col-span-4 lg:col-span-1 mb-4 lg:mb-0">
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="https://z-cdn-media.chatglm.cn/files/9e8a28d7-362f-4be8-9cf9-a8031a80bef1.png?auth_key=1875788330-7f4e35d0e82f4d1ba169a647fbda8510-0-5910bf75aa423da42ea30c3d643f0f86" alt="Falcon Petro Logo" class="w-8 h-8 object-contain">
+                        <div class="flex flex-col leading-tight">
+                            <span class="text-sm font-bold tracking-wider text-gradient-gold">FALCON PETRO</span>
+                            <span class="text-[9px] font-medium tracking-[0.2em] text-gold-700 uppercase">IT Consulting</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-600 leading-relaxed max-w-[200px]">Supply Chain · Oil & Gas · IT Solutions</p>
+                    <p class="text-[10px] text-gray-700 mt-2 leading-relaxed">Founded by Arshad Ibrahim<br>Co-Founded by Ahamed Al Behery</p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-medium uppercase tracking-widest text-gray-400 mb-4">Services</h4>
+                    <ul class="space-y-2.5">
+                        <li><span class="text-sm text-gray-600 hover:text-gold-400 transition-colors cursor-pointer">Supply Chain Planning</span></li>
+                        <li><span class="text-sm text-gray-600 hover:text-gold-400 transition-colors cursor-pointer">Oil & Gas IT</span></li>
+                        <li><span class="text-sm text-gray-600 hover:text-gold-400 transition-colors cursor-pointer">ERP Implementation</span></li>
+                        <li><span class="text-sm text-gray-600 hover:text-gold-400 transition-colors cursor-pointer">Data Analytics</span></li>
+                        <li><span class="text-sm text-gray-600 hover:text-gold-400 transition-colors cursor-pointer">Digital Transformation</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-medium uppercase tracking-widest text-gray-400 mb-4">Company</h4>
+                    <ul class="space-y-2.5">
+                        <li><span class="text-sm text-gray-600 hover:text-gold-400 transition-colors cursor-pointer" onclick="scrollToSection('about')">About Us</span></li>
+                        <li><span class="text-sm text-gray-600 hover:text-gold-400 transition-colors cursor-pointer">Leadership</span></li>
+                        <li><span class="text-sm text-gray-600 hover:text-gold-400 transition-colors cursor-pointer">Careers</span></li>
+                        <li><span class="text-sm text-gray-600 hover:text-gold-400 transition-colors cursor-pointer">Case Studies</span></li>
+                        <li><span class="text-sm text-gray-600 hover:text-gold-400 transition-colors cursor-pointer">Blog</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-medium uppercase tracking-widest text-gray-400 mb-4">Domains</h4>
+                    <ul class="space-y-2.5">
+                        <li><span class="text-sm text-gray-600 hover:text-gold-400 transition-colors cursor-pointer">Oil & Gas</span></li>
+                        <li><span class="text-sm text-gray-600 hover:text-gold-400 transition-colors cursor-pointer">Supply Chain</span></li>
+                        <li><span class="text-sm text-gray-600 hover:text-gold-400 transition-colors cursor-pointer">Petrochemicals</span></li>
+                        <li><span class="text-sm text-gray-600 hover:text-gold-400 transition-colors cursor-pointer">Energy Trading</span></li>
+                        <li><span class="text-sm text-gray-600 hover:text-gold-400 transition-colors cursor-pointer">Manufacturing</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-medium uppercase tracking-widest text-gray-400 mb-4">Contact</h4>
+                    <ul class="space-y-2.5">
+                        <li class="text-sm text-gray-600 flex items-center gap-2"><span class="iconify text-gold-700" data-icon="lucide:crown" data-width="12"></span><span>+91 8838953495</span></li>
+                        <li class="text-sm text-gray-600 flex items-center gap-2"><span class="iconify text-gold-700" data-icon="lucide:globe" data-width="12"></span><span>+968 9891 9289</span></li>
+                        <li class="text-sm text-gray-600 flex items-center gap-2"><span class="iconify text-gold-700" data-icon="lucide:mail" data-width="12"></span><span class="break-all">arshad.ibrahim@email.com</span></li>
+                        <li class="text-sm text-gray-600 flex items-center gap-2"><span class="iconify text-gold-700" data-icon="lucide:globe" data-width="12"></span>www.falconpetro.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="divider-gold mb-8"></div>
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-xs text-gray-700">© 2025 Falcon Petro IT Consulting. All rights reserved.</div>
+                <div class="flex items-center gap-6">
+                    <span class="text-xs text-gray-600 hover:text-gold-400 transition-colors cursor-pointer">Privacy Policy</span>
+                    <span class="text-xs text-gray-600 hover:text-gold-400 transition-colors cursor-pointer">Terms of Service</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function closeMobile() {
+            menuOpen = false;
+            mobileMenu.classList.remove('open');
+            mobileToggle.innerHTML = '<span class="iconify" data-icon="lucide:menu" data-width="24"></span>';
+        }
+
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+        mobileToggle.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('open', menuOpen);
+            mobileToggle.innerHTML = menuOpen
+                ? '<span class="iconify" data-icon="lucide:x" data-width="24"></span>'
+                : '<span class="iconify" data-icon="lucide:menu" data-width="24"></span>';
+        });
+
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        document.querySelectorAll('.spotlight-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
+
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            nav.style.background = window.scrollY > 50 ? 'rgba(5,5,5,0.92)' : 'rgba(5,5,5,0.8)';
+        });
+
+        const progressBars = document.querySelectorAll('.progress-bar');
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bar = entry.target;
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    bar.style.transition = 'width 1.5s cubic-bezier(0.16, 1, 0.3, 1)';
+                    requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = width; }));
+                    progressObserver.unobserve(bar);
+                }
+            });
+        }, { threshold: 0.5 });
+        progressBars.forEach(bar => progressObserver.observe(bar));
+
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const text = el.textContent;
+                    const match = text.match(/([\d,.]+)/);
+                    if (match) {
+                        const target = parseFloat(match[1].replace(/,/g, ''));
+                        const prefix = text.substring(0, text.indexOf(match[1]));
+                        const suffix = text.substring(text.indexOf(match[1]) + match[1].length);
+                        const hasComma = match[1].includes(',');
+                        const decimals = match[1].includes('.') ? match[1].split('.')[1].length : 0;
+                        const duration = 1500;
+                        const start = performance.now();
+                        function animate(now) {
+                            const progress = Math.min((now - start) / duration, 1);
+                            const eased = 1 - Math.pow(1 - progress, 3);
+                            let formatted = decimals > 0 ? (target * eased).toFixed(decimals) : Math.round(target * eased).toString();
+                            if (hasComma) formatted = Number(formatted).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+                            el.textContent = prefix + formatted + suffix;
+                            if (progress < 1) requestAnimationFrame(animate);
+                        }
+                        requestAnimationFrame(animate);
+                    }
+                    statObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        statNumbers.forEach(el => statObserver.observe(el));
+    </script>
+</body>
+</html>
